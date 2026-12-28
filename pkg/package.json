@@ -1,0 +1,15 @@
+{
+  "name": "blur-bg",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "blur_bg_bg.wasm",
+    "blur_bg.js",
+    "blur_bg.d.ts"
+  ],
+  "main": "blur_bg.js",
+  "types": "blur_bg.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>blur-bg — Smart Portrait Background Blur</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>blur-bg</h1>
+      <p class="tagline">This free tool makes your photos look like they were shot on a $3,000 camera</p>
+      <p class="subtitle">Automatic subject detection + professional bokeh blur — runs entirely in your browser</p>
+    </header>
+
+    <div class="card upload-zone" id="uploadZone">
+      <div class="upload-content" id="uploadContent">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        <p>Drop a photo here or click to upload</p>
+        <span class="hint">PNG or JPEG, any size</span>
+      </div>
+      <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" hidden>
+    </div>
+
+    <div class="controls card" id="controls" style="display:none;">
+      <div class="control-row">
+        <label>
+          <span>Blur Strength</span>
+          <span class="value" id="blurVal">15</span>
+        </label>
+        <input type="range" id="blurSlider" min="1" max="30" value="15">
+      </div>
+      <div class="control-row">
+        <label>
+          <span>Subject Sensitivity</span>
+          <span class="value" id="sensVal">0.5</span>
+        </label>
+        <input type="range" id="sensSlider" min="0" max="100" value="50">
+      </div>
+      <button class="btn-primary" id="processBtn">Apply Background Blur</button>
+    </div>
+
+    <div id="status" class="status" style="display:none;">
+      <div class="spinner"></div>
+      <span id="statusText">Processing...</span>
+    </div>
+
+    <div class="card comparison" id="comparison" style="display:none;">
+      <div class="compare-wrapper" id="compareWrapper">
+        <img id="afterImg" class="compare-img">
+        <div class="compare-overlay" id="compareOverlay">
+          <img id="beforeImg" class="compare-img">
+        </div>
+        <div class="compare-slider" id="compareSlider">
+          <div class="slider-line"></div>
+          <div class="slider-handle">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5l-5 7 5 7M16 5l5 7-5 7"/>
+            </svg>
+          </div>
+        </div>
+        <div class="compare-labels">
+          <span class="label-before">Original</span>
+          <span class="label-after">Blurred</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions" id="actions" style="display:none;">
+      <button class="btn-primary" id="downloadBtn">Download Result</button>
+      <button class="btn-secondary" id="resetBtn">New Photo</button>
+    </div>
+
+    <footer>
+      <p>Powered by Rust + WebAssembly</p>
+      <p class="tech">Canny edge detection &middot; Saliency-based segmentation &middot; Guided filter &middot; Gaussian bokeh</p>
+    </footer>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
